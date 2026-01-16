@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complete Medical Practice Management</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;600;700&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* --- CSS Variables --- */
+        :root {
+            --primary-color: #0ea5e9;
+            --primary-dark: #0284c7;
+            --accent-color: #0d9488;
+            --text-dark: #1e293b;
+            --text-light: #64748b;
+            --bg-light: #f0f9ff;
+            --white: #ffffff;
+            --gold: #f59e0b;
+            --dark-blue: #0f172a;
+            --font-bn: 'Hind Siliguri', sans-serif;
+            --font-en: 'Inter', sans-serif;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: var(--font-bn); background-color: var(--bg-light); color: var(--text-dark); line-height: 1.6; }
+        
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        .section-padding { padding: 80px 0; }
+        .text-center { text-align: center; }
+
+        /* Buttons */
+        .btn { display: inline-block; padding: 12px 30px; font-size: 16px; font-weight: 600; text-decoration: none; border-radius: 50px; transition: 0.3s; cursor: pointer; border: none; font-family: var(--font-bn); }
+        .btn-primary { background: linear-gradient(90deg, #06b6d4 0%, #0ea5e9 100%); color: white; box-shadow: 0 4px 15px rgba(14, 165, 233, 0.3); }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(14, 165, 233, 0.4); }
+        .btn-outline { background: transparent; border: 2px solid var(--primary-color); color: var(--primary-color); margin-left: 10px; }
+        .btn-outline:hover { background: var(--primary-color); color: white; }
+        .btn-gold { background: linear-gradient(90deg, #f59e0b 0%, #d97706 100%); color: white; box-shadow: 0 4px 15px rgba(245, 158, 11, 0.3); }
+
+        h1, h2, h3, h4 { font-weight: 700; line-height: 1.3; }
+
+        /* Header */
+        header { background: var(--white); box-shadow: 0 2px 10px rgba(0,0,0,0.05); padding: 15px 0; position: sticky; top: 0; z-index: 1000; }
+        .nav-flex { display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-size: 24px; font-weight: 700; color: var(--primary-dark); }
+
+        /* Hero Section */
+        .hero { background: linear-gradient(180deg, #e0f2fe 0%, #ffffff 100%); padding: 60px 0 100px; }
+        .hero h1 { font-size: 40px; margin-bottom: 15px; color: var(--text-dark); }
+        .hero-badge { background-color: #dbeafe; color: var(--primary-dark); padding: 5px 15px; border-radius: 20px; font-size: 14px; font-weight: 600; display: inline-block; margin-bottom: 20px; border: 1px solid #bfdbfe; }
+        .hero .sub-headline { font-size: 18px; color: var(--text-light); margin-bottom: 30px; max-width: 800px; margin-left: auto; margin-right: auto; }
+        .hero-img-container { margin-top: 40px; position: relative; }
+        .hero-img { width: 100%; max-width: 800px; border-radius: 10px; box-shadow: 0 20px 50px rgba(0,0,0,0.1); }
+
+        /* Database Highlight Box (Restored) */
+        .db-highlight { background: #fff; max-width: 700px; margin: -50px auto 0; padding: 25px; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); display: flex; align-items: center; justify-content: center; gap: 20px; position: relative; z-index: 10; border-left: 5px solid var(--accent-color); }
+        .db-icon { font-size: 35px; color: var(--accent-color); }
+        .db-text { font-size: 17px; font-weight: 600; text-align: left; }
+
+        /* Features Grid */
+        .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 25px; }
+        .feature-card { background: white; padding: 25px; border-radius: 12px; border: 1px solid #e2e8f0; transition: 0.3s; }
+        .feature-card:hover { border-color: var(--primary-color); transform: translateY(-5px); }
+        .feature-icon { width: 50px; height: 50px; background: #e0f2fe; color: var(--primary-dark); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 20px; margin-bottom: 15px; }
+
+        /* Security Section (Restored) */
+        .security-section { background-color: var(--dark-blue); color: white; margin-top: 50px; }
+        .security-content { display: flex; flex-wrap: wrap; align-items: center; gap: 40px; }
+        .security-list { list-style: none; margin-top: 20px; }
+        .security-list li { margin-bottom: 15px; display: flex; align-items: center; gap: 10px; font-size: 17px; }
+        .check-icon { color: #22c55e; }
+
+        /* Pricing Section */
+        .pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; align-items: start; margin-top: 40px; }
+        .pricing-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 20px; padding: 40px 30px; position: relative; transition: 0.3s; }
+        .pricing-card.popular { border: 2px solid var(--primary-color); background: #f0f9ff; transform: scale(1.02); z-index: 2; }
+        .badge-popular { position: absolute; top: -12px; left: 50%; transform: translateX(-50%); background: var(--primary-color); color: white; padding: 5px 15px; border-radius: 20px; font-size: 12px; font-weight: 600; text-transform: uppercase; }
+        .price-tag { font-size: 36px; font-weight: 800; color: var(--text-dark); margin: 20px 0 10px; font-family: var(--font-en); }
+        .plan-features { list-style: none; margin: 30px 0; text-align: left; }
+        .plan-features li { margin-bottom: 12px; font-size: 15px; display: flex; align-items: center; gap: 10px; }
+        .check { color: #10b981; }
+
+        /* Lifetime Deal Banner */
+        .lifetime-banner { margin-top: 60px; background: linear-gradient(135deg, #334155 0%, #1e293b 100%); border-radius: 20px; padding: 40px; color: white; }
+        .lifetime-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
+        .lt-box { background: rgba(255,255,255,0.1); padding: 25px; border-radius: 15px; border: 1px solid rgba(255,255,255,0.2); }
+        .lt-price { font-size: 30px; color: var(--gold); font-weight: 800; font-family: var(--font-en); }
+
+        /* Footer */
+        footer { background: #f1f5f9; padding: 50px 0; border-top: 1px solid #e2e8f0; margin-top: 0; }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 30px; }
+            .db-highlight { flex-direction: column; text-align: center; margin-top: 20px; width: 100%; }
+            .pricing-card.popular { transform: scale(1); }
+            .lifetime-grid { grid-template-columns: 1fr; }
+            .security-content { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container nav-flex">
+            <div class="logo">MediSoft<span style="color:var(--primary-color)">.BD</span></div>
+            <div>
+                <a href="#pricing" class="btn btn-primary" style="padding: 8px 20px; font-size: 15px;">Pricing</a>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero text-center">
+        <div class="container">
+            <div class="hero-badge">
+                <i class="fas fa-shield-alt"></i> HIPAA-Compliant & Secure
+            </div>
+            <h1>ডাক্তার এবং ক্লিনিকের জন্য কমপ্লিট <br> প্র্যাকটিস ম্যানেজমেন্ট সলিউশন</h1>
+            
+            <p class="sub-headline">
+                <b>ওয়েবসাইট + ই-প্রেসক্রিপশন + অ্যাপয়েন্টমেন্ট সিস্টেম — সব এক প্ল্যাটফর্মে।</b><br>
+                USA Healthcare Law & Security Model মেনে তৈরি। Solo Doctor এবং Clinic উভয়ের জন্য পারফেক্ট।
+            </p>
+            
+            <div style="display: flex; gap: 15px; justify-content: center; flex-wrap: wrap;">
+                <a href="#pricing" class="btn btn-primary">প্যাকেজ দেখুন</a>
+                <a href="#" class="btn btn-outline"><i class="far fa-play-circle"></i> ডেমো দেখতে ক্লিক করুন</a>
+            </div>
+            
+            <div class="hero-img-container">
+                <img src="doctor web.jpg" alt="Doctor Software Dashboard" class="hero-img">
+            </div>
+
+            <div class="db-highlight">
+                <div class="db-icon"><i class="fas fa-pills"></i></div>
+                <div class="db-text">
+                    ১২৭k+ দেশি-বিদেশি মেডিসিন ডাটাবেস দিয়ে <br>
+                    প্রেসক্রিপশন করুন দ্রুত ও নির্ভুলভাবে।
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding">
+        <div class="container">
+            <div class="section-title text-center" style="margin-bottom: 50px;">
+                <h2>সব ফিচার এক প্ল্যাটফর্মে</h2>
+                <p style="color:var(--text-light)">আপনার প্র্যাকটিস ম্যানেজ করার জন্য যা যা প্রয়োজন</p>
+            </div>
+
+            <div class="grid-4">
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-globe"></i></div>
+                    <h3>Custom Website</h3>
+                    <p>আপনার নিজস্ব ডোমেইনে পার্সোনাল ব্র্যান্ডিং ওয়েবসাইট।</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-calendar-check"></i></div>
+                    <h3>Smart Scheduling</h3>
+                    <p>অনলাইন ও অফলাইন অ্যাপয়েন্টমেন্ট ম্যানেজমেন্ট।</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-file-medical-alt"></i></div>
+                    <h3>E-Prescription</h3>
+                    <p>মেডিসিন ডাটাবেস সহ নির্ভুল প্রেসক্রিপশন তৈরি।</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-user-injured"></i></div>
+                    <h3>Patient Portal</h3>
+                    <p>রোগীদের রিপোর্ট দেখা ও অ্যাপয়েন্টমেন্ট বুকিং পোর্টাল।</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-file-invoice-dollar"></i></div>
+                    <h3>Billing & Invoicing</h3>
+                    <p>রোগীর বিলিং এবং অটোমেটেড ইনভয়েস জেনারেশন।</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-notes-medical"></i></div>
+                    <h3>EMR System</h3>
+                    <p>রোগীর সম্পূর্ণ মেডিকেল হিস্ট্রি ও রিপোর্ট সংরক্ষণ।</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-chart-line"></i></div>
+                    <h3>Reports & Analytics</h3>
+                    <p>দৈনিক/মাসিক আয় এবং প্র্যাকটিস অ্যানালিটিক্স।</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-lock"></i></div>
+                    <h3>Document Sharing</h3>
+                    <p>সিকিউরলি রোগীর সাথে ল্যাব রিপোর্ট শেয়ার করার সুবিধা।</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding security-section">
+        <div class="container security-content">
+            <div style="flex: 1;">
+                <h2 style="margin-bottom: 20px;">🔐 Security First: HIPAA-Compliant</h2>
+                <p style="opacity: 0.9; font-size: 18px;">
+                    ডাক্তার ও রোগীর ডাটা থাকে সম্পূর্ণ আলাদা (Isolated) এবং End-to-End Encrypted। আমাদের সফটওয়্যার USA Healthcare Law এর সিকিউরিটি মডেল মেনে তৈরি।
+                </p>
+                <ul class="security-list">
+                    <li><i class="fas fa-check-circle check-icon"></i> HIPAA-Compliant Architecture</li>
+                    <li><i class="fas fa-check-circle check-icon"></i> Cloud-Based Infrastructure</li>
+                    <li><i class="fas fa-check-circle check-icon"></i> 99.9% Uptime Guarantee</li>
+                    <li><i class="fas fa-check-circle check-icon"></i> Advanced Data Encryption</li>
+                </ul>
+            </div>
+            <div style="flex: 1; text-align: center; opacity: 0.2; font-size: 120px;">
+                <i class="fas fa-user-shield"></i>
+            </div>
+        </div>
+    </section>
+
+    <section id="pricing" class="section-padding" style="background: white;">
+        <div class="container">
+            <div class="text-center">
+                <h2>স্বচ্ছ প্রাইসিং প্ল্যান</h2>
+                <p>মাসিক সাবস্ক্রিপশন অথবা লাইফটাইম অ্যাক্সেস - আপনার পছন্দমতো বেছে নিন</p>
+            </div>
+
+            <div class="pricing-grid">
+                <div class="pricing-card popular">
+                    <div class="badge-popular">Most Popular</div>
+                    <h4>Solo Doctor</h4>
+                    <p style="color:#64748b; font-size: 14px;">Perfect for individual practitioners</p>
+                    <div class="price-tag">৳1,600<span style="font-size: 16px; color: #64748b; font-weight: 400;"> / month</span></div>
+                    <ul class="plan-features">
+                        <li><i class="fas fa-check check"></i> Custom Website & Domain</li>
+                        <li><i class="fas fa-check check"></i> Smart Appointment System</li>
+                        <li><i class="fas fa-check check"></i> E-Prescription (127k+ DB)</li>
+                        <li><i class="fas fa-check check"></i> Patient Portal Access</li>
+                        <li><i class="fas fa-check check"></i> Billing & Reports</li>
+                    </ul>
+                    <a href="#" class="btn btn-primary" style="width: 100%; text-align: center;">Get Started</a>
+                </div>
+
+                <div class="pricing-card">
+                    <h4>Clinic</h4>
+                    <p style="color:#64748b; font-size: 14px;">For clinics with multiple doctors</p>
+                    <div class="price-tag">৳3,000<span style="font-size: 16px; color: #64748b; font-weight: 400;"> / month</span></div>
+                    <ul class="plan-features">
+                        <li><i class="fas fa-check check"></i> Everything in Solo Plan</li>
+                        <li><i class="fas fa-check check"></i> Multi-Doctor Login</li>
+                        <li><i class="fas fa-check check"></i> Receptionist Access</li>
+                        <li><i class="fas fa-check check"></i> Clinic Branding</li>
+                    </ul>
+                    <a href="#" class="btn btn-outline" style="width: 100%; text-align: center;">Choose Clinic</a>
+                </div>
+
+                <div class="pricing-card" style="background: #f8fafc; border-style: dashed;">
+                    <h4>Enterprise / Hospital</h4>
+                    <p style="color:#64748b; font-size: 14px;">For hospitals & large organizations</p>
+                    <div class="price-tag" style="font-size: 28px;">Custom</div>
+                    <ul class="plan-features">
+                        <li><i class="fas fa-check check"></i> Full Hospital Management</li>
+                        <li><i class="fas fa-check check"></i> Department Wise Login</li>
+                        <li><i class="fas fa-check check"></i> Bed Management</li>
+                        <li><i class="fas fa-check check"></i> Priority Support</li>
+                    </ul>
+                    <a href="#" class="btn btn-outline" style="width: 100%; text-align: center;">Contact Sales</a>
+                </div>
+            </div>
+
+            <div class="lifetime-banner">
+                <div class="text-center" style="margin-bottom: 30px;">
+                    <h3 style="color: white; font-size: 28px;">🎉 Lifetime Deals Available</h3>
+                    <p style="opacity: 0.9;">বারবার পেমেন্টের ঝামেলা নেই। একবার পেমেন্ট করুন, আজীবন ব্যবহার করুন।</p>
+                </div>
+                <div class="lifetime-grid">
+                    <div class="lt-box">
+                        <div style="text-transform: uppercase; font-size: 14px; opacity: 0.8;">Solo Doctor Lifetime</div>
+                        <div class="lt-price">৳30,000</div>
+                        <p style="font-size: 14px; margin: 10px 0;">Single Doctor • Lifetime Updates • Zero Monthly Fee</p>
+                        <a href="#" class="btn btn-gold">Buy Solo Lifetime</a>
+                    </div>
+                    <div class="lt-box">
+                        <div style="text-transform: uppercase; font-size: 14px; opacity: 0.8;">Clinic Lifetime</div>
+                        <div class="lt-price">৳50,000</div>
+                        <p style="font-size: 14px; margin: 10px 0;">Multiple Doctors • Lifetime Support • Zero Monthly Fee</p>
+                        <a href="#" class="btn btn-gold">Buy Clinic Lifetime</a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <footer class="text-center">
+        <div class="container">
+            <div class="logo" style="margin-bottom: 10px;">MediSoft<span style="color:var(--primary-color)">.BD</span></div>
+            <p>আপনার প্র্যাকটিসকে আধুনিক করার এখনই সঠিক সময়।</p>
+            <div style="margin-top: 30px; font-size: 14px; color: var(--text-light);">
+                &copy; 2024 Medical Software Solution. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
